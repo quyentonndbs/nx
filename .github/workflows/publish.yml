@@ -443,6 +443,9 @@ jobs:
           operating_system: freebsd
           version: '14.0'
           architecture: x86-64
+          # VM default on a Linux host is 6G; the ubuntu-latest runner has ~16G.
+          # Graph computation (nx + isolated plugin workers) outgrew 6G and OOM'd.
+          memory: 12G
           environment_variables: DEBUG RUSTUP_IO_THREADS CI NX_PREFER_TS_NODE PLAYWRIGHT_BROWSERS_PATH NODE_VERSION NX_GRADLE_DISABLE NX_DOTNET_DISABLE NODE_OPTIONS
           shell: bash
           run: |
